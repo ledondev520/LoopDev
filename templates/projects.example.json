@@ -1,0 +1,33 @@
+{
+  "projects": [
+    {
+      "name": "my-web-app",
+      "enabled": true,
+      "repo": "/path/to/my-web-app",
+      "branch": "main",
+      "gh_repo": "owner/my-web-app",
+      "ci_check_name": "test",
+      "pr_branch_prefix": "stitch/",
+      "local_verify_cmd": "python3 -m unittest tests.test_ui_restraint",
+      "deploy": {
+        "ssh_host": "my-vps",
+        "src": "server/",
+        "dest": "/opt/my-web-app/server/",
+        "excludes": ["__pycache__", "*.pyc", ".DS_Store"],
+        "restart_cmd": "sudo systemctl restart my-web-app && sleep 1 && systemctl is-active my-web-app",
+        "health_cmd": "curl -fsS http://127.0.0.1:8000/healthz",
+        "health_expect": "ok",
+        "public_url": "https://example.com/"
+      },
+      "sync": {
+        "interval_sec": 1200,
+        "workspace_id": "00000000-0000-0000-0000-000000000000",
+        "audit_cmd": "ssh -o BatchMode=yes -o ConnectTimeout=12 my-vps 'python3 /opt/my-web-app/scripts/prod_audit.py --days 2'",
+        "description": "Anonymized production funnel and error snapshot",
+        "fingerprint_fields": ["watermarks", "funnel_summary"],
+        "trigger_loop": "",
+        "trigger_cooldown_min": 20
+      }
+    }
+  ]
+}

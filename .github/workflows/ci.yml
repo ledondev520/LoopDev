@@ -1,0 +1,22 @@
+name: LoopDev CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check & unit tests
+        run: |
+          python -m py_compile loopdev.py tests/test_loopdev.py
+          python -m unittest discover -s tests -p 'test_*.py' -v
